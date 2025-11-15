@@ -6,28 +6,26 @@
 
 ## Contents
 
-* [[Overview](https://github.com/Gendalf71/FLT-Coq/wiki/_new#overview)](#overview)
-* [[Mathematical idea (informal)](https://github.com/Gendalf71/FLT-Coq/wiki/_new#mathematical-idea-informal)](#mathematical-idea-informal)
+- [Overview](#overview)
+- [Mathematical idea (informal)](#mathematical-idea-informal)
+  - [Coverage identity](#coverage-identity)
+  - [Bridge lemma](#bridge-lemma)
+  - [Maximum coverage](#maximum-coverage)
+  - [FLT corollaries](#flt-corollaries)
+- [Repository layout](#repository-layout)
+- [Building the project](#building-the-project)
+  - [Using Docker (CI-compatible)](#using-docker-ci-compatible)
+  - [Local build](#local-build)
+- [Using the module in your Coq projects](#using-the-module-in-your-coq-projects)
+- [API reference (public interface)](#api-reference-public-interface)
+  - [Core predicate](#core-predicate)
+  - [Key public lemmas](#key-public-lemmas)
+  - [Internal auxiliaries](#internal-auxiliaries)
+- [Sanity goals and regression checks](#sanity-goals-and-regression-checks)
+- [Limitations and status](#limitations-and-status)
+- [Citation and license](#citation-and-license)
+- [FAQ](#faq)
 
-  * [[Coverage identity](https://github.com/Gendalf71/FLT-Coq/wiki/_new#coverage-identity)](#coverage-identity)
-  * [[Bridge lemma](https://github.com/Gendalf71/FLT-Coq/wiki/_new#bridge-lemma)](#bridge-lemma)
-  * [[Maximum coverage](https://github.com/Gendalf71/FLT-Coq/wiki/_new#maximum-coverage)](#maximum-coverage)
-  * [[FLT corollaries](https://github.com/Gendalf71/FLT-Coq/wiki/_new#flt-corollaries)](#flt-corollaries)
-* [[Repository layout](https://github.com/Gendalf71/FLT-Coq/wiki/_new#repository-layout)](#repository-layout)
-* [[Building the project](https://github.com/Gendalf71/FLT-Coq/wiki/_new#building-the-project)](#building-the-project)
-
-  * [[Using Docker (CI-compatible)](https://github.com/Gendalf71/FLT-Coq/wiki/_new#using-docker-ci-compatible)](#using-docker-ci-compatible)
-  * [[Local build](https://github.com/Gendalf71/FLT-Coq/wiki/_new#local-build)](#local-build)
-* [[Using the module in your Coq projects](https://github.com/Gendalf71/FLT-Coq/wiki/_new#using-the-module-in-your-coq-projects)](#using-the-module-in-your-coq-projects)
-* [[API reference (public interface)](https://github.com/Gendalf71/FLT-Coq/wiki/_new#api-reference-public-interface)](#api-reference-public-interface)
-
-  * [[Core predicate](https://github.com/Gendalf71/FLT-Coq/wiki/_new#core-predicate)](#core-predicate)
-  * [[Key public lemmas](https://github.com/Gendalf71/FLT-Coq/wiki/_new#key-public-lemmas)](#key-public-lemmas)
-  * [[Internal auxiliaries](https://github.com/Gendalf71/FLT-Coq/wiki/_new#internal-auxiliaries)](#internal-auxiliaries)
-* [[Sanity goals and regression checks](https://github.com/Gendalf71/FLT-Coq/wiki/_new#sanity-goals-and-regression-checks)](#sanity-goals-and-regression-checks)
-* [[Limitations and status](https://github.com/Gendalf71/FLT-Coq/wiki/_new#limitations-and-status)](#limitations-and-status)
-* [[Citation and license](https://github.com/Gendalf71/FLT-Coq/wiki/_new#citation-and-license)](#citation-and-license)
-* [[FAQ](https://github.com/Gendalf71/FLT-Coq/wiki/_new#faq)](#faq)
 
 ---
 
