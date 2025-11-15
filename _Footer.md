@@ -1,1 +1,0 @@
-Pierre de Fermat (1601 - 1885)
