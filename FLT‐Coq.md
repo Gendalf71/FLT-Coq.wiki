@@ -271,8 +271,8 @@ Below is a selection of the most important public lemmas, with informal descript
   > Formalizes the **maximum-coverage principle**.
   > Conclusion (informally):
   >
-  > * The global normalization parameter must be (o = 2);
-  > * Any covered exponent must lie in ({1,2}).
+  > * The global normalization parameter must be $(o = 2)$ ;
+  > * Any covered exponent must lie in ( ${1,2}$ ).
 
 * `normalization_parameter_is_two`
 
