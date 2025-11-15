@@ -1,4 +1,9 @@
-![Pierre de Fermat](https://i.pinimg.com/originals/76/36/a6/7636a6bab9603bce8b6068acf59e107d.jpg)
+<p align="center">
+  <img src="https://i.pinimg.com/originals/76/36/a6/7636a6bab9603bce8b6068acf59e107d.jpg" alt="Pierre de Fermat">
+</p>
+
+<p align="center"><strong>Pierre de Fermat (1601–1665)</strong></p>
+
 
 # FLT-Coq Wiki
 
