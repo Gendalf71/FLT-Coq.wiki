@@ -39,9 +39,9 @@
 
 > ⚠️ **Important (Scope / Дисклеймер)**
 > The development is **conditional**: the key coverage identity
-> [
+> 
 > $o^n = 2 \cdot \mathrm{INR}(n)$
-> ]
+> 
 > is **assumed** for putative counterexamples and **not derived** inside Coq.
 > Coq then checks that this assumption is sufficient to obtain FLT.
 
@@ -61,20 +61,21 @@ covers_with (o: R) (n: nat) : Prop
 
 defined as the real equation
 
-[
+
 $\mathtt{covers_with}; o; n \quad:!\iff\quad o^n = 2 \cdot \mathrm{INR}(n).$
-]
+
 
 The **global normalization** viewpoint is:
 
 * Suppose there exists a putative counterexample to FLT with exponent $(n>2)$ :
-  [
+
+  
   $x^n + y^n = z^n, \quad x,y,z \in \mathbb{N},; n>2.$
-  ]
+  
 * From such a configuration (at the level of the accompanying manuscript) one postulates the existence of a **single real normalization parameter** $(o>1)$ so that the exponent $(n)$ is *covered* by
-  [
+  
   $o^n = 2 \cdot \mathrm{INR}(n).$
-  ]
+  
 * Coq *does not* prove that this identity holds; instead, it **assumes** `covers_with o n` for any putative counterexample and explores its consequences.
 
 ### Bridge lemma
@@ -88,9 +89,9 @@ two_real_normalizations_imply_nat_power_eq
 informally states:
 
 > If $(o^n = 2\cdot \mathrm{INR}(n))$ and $(o^m = 2\cdot \mathrm{INR}(m)),$ then
-> [
+> 
 > $(2n)^m = (2m)^n \quad \text{over } \mathbb{N}.$
-> ]
+> 
 
 This links the real parameter $(o)$ and exponents $(m,n)$ to a **symmetry of natural powers**, which can then be constrained using classical growth and parity arguments.
 
@@ -105,13 +106,13 @@ maximum_coverage_as_theorem
 captures the idea that the coverage parameter $(o)$ is chosen so as to **maximize coverage** across exponents. In the Coq development this yields the two crucial consequences:
 
 * The normalization parameter must be
-  [
+  
   $o = 2;$
-  ]
+  
 * Any exponent satisfying `covers_with 2 n` must be **small**:
-  [
+  
   $n \in {1,2}.$
-  ]
+  
 
 So the combination “`covers_with o n` for some global $(o>1)$ ” + maximum coverage **forces**:
 
@@ -136,9 +137,9 @@ fermat_last_theorem_via_maximum_coverage.
 ```
 
 These are stated in a “real wrapper” form using the identity
-[
+
 $2^n = 2\cdot \mathrm{INR}(n)$ .
-]
+
 
 ---
 
@@ -238,9 +239,9 @@ covers_with (o: R) (n: nat) : Prop
 
 > **Meaning:**
 > Real exponentiation vs linear growth:
-> [
+> 
 > $\mathtt{covers_with}; o; n \quad\iff\quad o^n = 2\cdot\mathrm{INR}(n).$
-> ]
+> 
 
 This is the single entry point for talking about **coverage identities** in the development.
 
@@ -288,9 +289,9 @@ Below is a selection of the most important public lemmas, with informal descript
 * `fermat_last_theorem_via_maximum_coverage`
 
   > Variant FLT corollary using the maximum-coverage theorem and a real “wrapper” identity
-  > [
+  > 
   > $2^n = 2\cdot\mathrm{INR}(n)$
-  > ]
+  > 
   > to link back to the coverage predicate.
 
 ---
@@ -302,9 +303,9 @@ The file contains numerous `#[local]` lemmas, used internally and not meant as p
 * **Integer arithmetic (`Z`)**
 
   * Binomial divisibility facts for expressions of the form
-    [
+    
     $z := m^n + p^n, \quad x := m^n - p^n;$
-    ]
+    
   * parity lemmas over `Z`.
 
 * **Natural and real growth**
@@ -329,11 +330,11 @@ At the end of `GlobalNormalization.v`, the development includes **sanity goals**
 
 Informally, they include statements like:
 
-[
+
 $\mathtt{covers_with}, 2, 3 \to \mathsf{False}$
 $\quad\text{and}\quad$
 $\forall n>2,; \mathtt{covers_with}, 2, n \to \mathsf{False}.$
-]
+
 
 These are not exported as main theorems but act as **unit tests**:
 
@@ -347,9 +348,9 @@ These are not exported as main theorems but act as **unit tests**:
 > 🔒 **Conditional development, not a full derivation of FLT from ZFC**
 
 * The module **assumes** that any putative counterexample to FLT with $(n>2)$ satisfies a coverage identity
-  [
+  
   $o^n = 2\cdot\mathrm{INR}(n)$
-  ]
+  
   for a fixed $(o>1)$ .
 * Coq then shows that **if** such a global normalization parameter exists and the maximum-coverage principle holds, **then** no counterexample with $(n>2)$ can exist.
 
