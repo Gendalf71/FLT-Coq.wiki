@@ -1,5 +1,3 @@
----
-
 <p align="center">
   <sub>
     FLT-Coq — machine-checked global-normalization route to Fermat’s Last Theorem (conditional).<br/>
