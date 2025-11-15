@@ -37,17 +37,17 @@
 
 * Core file: `GlobalNormalization.v`
 * Coq version: **≥ 8.18** (CI uses **8.18.0** via `coqorg/coq` image)
-* Goal: show that a certain **coverage identity** for a real parameter (o>1) is strong enough to force **small exponents** and thus contradict any putative counterexample to FLT with (n>2).
+* Goal: show that a certain **coverage identity** for a real parameter $(o>1)$ is strong enough to force **small exponents** and thus contradict any putative counterexample to FLT with $(n>2).$
 
 > ⚠️ **Important (Scope / Дисклеймер)**
 > The development is **conditional**: the key coverage identity
 > [
-> o^n = 2 \cdot \mathrm{INR}(n)
+> $o^n = 2 \cdot \mathrm{INR}(n)$
 > ]
 > is **assumed** for putative counterexamples and **not derived** inside Coq.
 > Coq then checks that this assumption is sufficient to obtain FLT.
 
-Интуитивно: в модуле формализована одна «дорожка» с параметром покрытия (o>1); это допущение принимается как гипотеза, а Coq-скрипт проверяет переход к противоречию с (n>2).
+Интуитивно: в модуле формализована одна «дорожка» с параметром покрытия $(o>1)$; это допущение принимается как гипотеза, а Coq-скрипт проверяет переход к противоречию с $(n>2).$
 
 ---
 
@@ -64,18 +64,18 @@ covers_with (o: R) (n: nat) : Prop
 defined as the real equation
 
 [
-\texttt{covers_with}; o; n \quad:!\iff\quad o^n = 2 \cdot \mathrm{INR}(n).
+$\mathtt{covers_with}; o; n \quad:!\iff\quad o^n = 2 \cdot \mathrm{INR}(n).$
 ]
 
 The **global normalization** viewpoint is:
 
-* Suppose there exists a putative counterexample to FLT with exponent (n>2):
+* Suppose there exists a putative counterexample to FLT with exponent $(n>2)$ :
   [
-  x^n + y^n = z^n, \quad x,y,z \in \mathbb{N},; n>2.
+  $x^n + y^n = z^n, \quad x,y,z \in \mathbb{N},; n>2.$
   ]
-* From such a configuration (at the level of the accompanying manuscript) one postulates the existence of a **single real normalization parameter** (o>1) so that the exponent (n) is *covered* by
+* From such a configuration (at the level of the accompanying manuscript) one postulates the existence of a **single real normalization parameter** $(o>1)$ so that the exponent $(n)$ is *covered* by
   [
-  o^n = 2 \cdot \mathrm{INR}(n).
+  $o^n = 2 \cdot \mathrm{INR}(n).$
   ]
 * Coq *does not* prove that this identity holds; instead, it **assumes** `covers_with o n` for any putative counterexample and explores its consequences.
 
@@ -89,12 +89,12 @@ two_real_normalizations_imply_nat_power_eq
 
 informally states:
 
-> If (o^n = 2\cdot \mathrm{INR}(n)) and (o^m = 2\cdot \mathrm{INR}(m)), then
+> If $(o^n = 2\cdot \mathrm{INR}(n))$ and $(o^m = 2\cdot \mathrm{INR}(m)),$ then
 > [
-> (2n)^m = (2m)^n \quad \text{over } \mathbb{N}.
+> $(2n)^m = (2m)^n \quad \text{over } \mathbb{N}.$
 > ]
 
-This links the real parameter (o) and exponents (m,n) to a **symmetry of natural powers**, which can then be constrained using classical growth and parity arguments.
+This links the real parameter $(o)$ and exponents $(m,n)$ to a **symmetry of natural powers**, which can then be constrained using classical growth and parity arguments.
 
 ### Maximum coverage
 
@@ -104,32 +104,32 @@ The **maximum-coverage principle**, formalized as
 maximum_coverage_as_theorem
 ```
 
-captures the idea that the coverage parameter (o) is chosen so as to **maximize coverage** across exponents. In the Coq development this yields the two crucial consequences:
+captures the idea that the coverage parameter $(o)$ is chosen so as to **maximize coverage** across exponents. In the Coq development this yields the two crucial consequences:
 
 * The normalization parameter must be
   [
-  o = 2;
+  $o = 2;$
   ]
 * Any exponent satisfying `covers_with 2 n` must be **small**:
   [
-  n \in {1,2}.
+  $n \in {1,2}.$
   ]
 
-So the combination “`covers_with o n` for some global (o>1)” + maximum coverage **forces**:
+So the combination “`covers_with o n` for some global $(o>1)$ ” + maximum coverage **forces**:
 
 ```text
-o = 2          and          n = 1 or n = 2.
+o = 2         and          n = 1 or n = 2.
 ```
 
 ### FLT corollaries
 
-Under the global hypothesis that any putative counterexample ((x,y,z,n)) with (n>2) induces such a coverage identity, Coq proves that this is impossible:
+Under the global hypothesis that any putative counterexample ( $(x,y,z,n)$ ) with $(n>2)$ induces such a coverage identity, Coq proves that this is impossible:
 
 * theorems
   `normalization_parameter_is_two` and
   `normalization_forces_small_exponent`
-  show (o=2) and (n\in{1,2});
-* this contradicts the assumption (n>2);
+  show $(o=2)$ and $(n\in{1,2})$ ;
+* this contradicts the assumption $(n>2)$ ;
 * hence we obtain **conditional FLT corollaries**:
 
 ```coq
@@ -139,7 +139,7 @@ fermat_last_theorem_via_maximum_coverage.
 
 These are stated in a “real wrapper” form using the identity
 [
-2^n = 2\cdot \mathrm{INR}(n).
+$2^n = 2\cdot \mathrm{INR}(n)$ .
 ]
 
 ---
@@ -241,7 +241,7 @@ covers_with (o: R) (n: nat) : Prop
 > **Meaning:**
 > Real exponentiation vs linear growth:
 > [
-> \texttt{covers_with}; o; n \quad\iff\quad o^n = 2\cdot\mathrm{INR}(n).
+> $\mathtt{covers_with}; o; n \quad\iff\quad o^n = 2\cdot\mathrm{INR}(n).$
 > ]
 
 This is the single entry point for talking about **coverage identities** in the development.
@@ -259,7 +259,7 @@ Below is a selection of the most important public lemmas, with informal descript
 * `two_real_normalizations_imply_nat_power_eq`
 
   > If `covers_with o n` and `covers_with o m` both hold, then
-  > ((2n)^m = (2m)^n) over `nat`.
+  > ( $(2n)^m = (2m)^n$ ) over `nat`.
   > This is the **bridge lemma** from real normalizations to a symmetric natural-power identity.
 
 * `covers_with_two_characterisation`
@@ -291,7 +291,7 @@ Below is a selection of the most important public lemmas, with informal descript
 
   > Variant FLT corollary using the maximum-coverage theorem and a real “wrapper” identity
   > [
-  > 2^n = 2\cdot\mathrm{INR}(n)
+  > $2^n = 2\cdot\mathrm{INR}(n)$
   > ]
   > to link back to the coverage predicate.
 
@@ -305,7 +305,7 @@ The file contains numerous `#[local]` lemmas, used internally and not meant as p
 
   * Binomial divisibility facts for expressions of the form
     [
-    z := m^n + p^n, \quad x := m^n - p^n;
+    $z := m^n + p^n, \quad x := m^n - p^n;$
     ]
   * parity lemmas over `Z`.
 
@@ -332,9 +332,9 @@ At the end of `GlobalNormalization.v`, the development includes **sanity goals**
 Informally, they include statements like:
 
 [
-\texttt{covers_with}, 2, 3 \to \mathsf{False}
-\quad\text{and}\quad
-\forall n>2,; \texttt{covers_with}, 2, n \to \mathsf{False}.
+$\mathtt{covers_with}, 2, 3 \to \mathsf{False}$
+$\quad\text{and}\quad$
+$\forall n>2,; \mathtt{covers_with}, 2, n \to \mathsf{False}.$
 ]
 
 These are not exported as main theorems but act as **unit tests**:
@@ -348,16 +348,16 @@ These are not exported as main theorems but act as **unit tests**:
 
 > 🔒 **Conditional development, not a full derivation of FLT from ZFC**
 
-* The module **assumes** that any putative counterexample to FLT with (n>2) satisfies a coverage identity
+* The module **assumes** that any putative counterexample to FLT with $(n>2)$ satisfies a coverage identity
   [
-  o^n = 2\cdot\mathrm{INR}(n)
+  $o^n = 2\cdot\mathrm{INR}(n)$
   ]
-  for a fixed (o>1).
-* Coq then shows that **if** such a global normalization parameter exists and the maximum-coverage principle holds, **then** no counterexample with (n>2) can exist.
+  for a fixed $(o>1)$ .
+* Coq then shows that **if** such a global normalization parameter exists and the maximum-coverage principle holds, **then** no counterexample with $(n>2)$ can exist.
 
 In particular:
 
-* There is **no Coq proof inside this repository** that derives the coverage identity from the raw FLT equation (x^n + y^n = z^n).
+* There is **no Coq proof inside this repository** that derives the coverage identity from the raw FLT equation $(x^n + y^n = z^n).$
 * Parity and parameterization lemmas are primarily used as **consistency checks** and **bridges** between `R`, `Z`, and `nat`, not as a standalone proof of FLT.
 
 Think of this development as:
@@ -379,7 +379,7 @@ When citing, you can use the Zenodo DOI exposed in the badge, or import the `CIT
 ## FAQ
 
 **Q1. Is this a complete Coq proof of Fermat’s Last Theorem?**
-**A.** No. It is a **conditional** development. It shows that a certain coverage identity (and maximum-coverage principle) is *sufficient* to rule out counterexamples with (n>2), but it does **not** derive that identity from first principles.
+**A.** No. It is a **conditional** development. It shows that a certain coverage identity (and maximum-coverage principle) is *sufficient* to rule out counterexamples with $(n>2)$ , but it does **not** derive that identity from first principles.
 
 ---
 
